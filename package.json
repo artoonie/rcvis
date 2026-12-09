@@ -18,7 +18,7 @@
     "@types/tabulator-tables": "^6.3.6",
     "bootstrap": "^5.3.9",
     "eslint": "10.16.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jquery": "^4.1.0",
     "ts-loader": "^9.6.2",
     "typescript": "^5.9.3",
