@@ -316,6 +316,13 @@ class LiveBrowserWithHeadTests(liveServerTestBaseClass.LiveServerTestBaseClass):
         faq = self.browser.find_element(By.ID, 'faq-text')
         self.assertEqual(faq.value_of_css_property("display"), "none")
 
+        # The body is visible before the scripts at the bottom of the page have run.
+        # Wait for the interactive graph to initialize (it fills in the FAQ text last),
+        # otherwise the click below can land before showFaqs() exists.
+        WebDriverWait(self.browser, 3).until(
+            lambda browser: faq.get_attribute("innerHTML").strip() != "")
+        self.assertEqual(faq.value_of_css_property("display"), "none")
+
         # After clicking "Read a detailed explanation" it becomes visible
         self.browser.find_element(By.CSS_SELECTOR, "button.faq-link").click()
         self.assertEqual(faq.value_of_css_property("display"), "block")
