@@ -390,6 +390,10 @@ function fitSankeyViewboxToContents() {
   // Hack: the sankey isn't always drawn fully inside the viewbox since we make a lot of guesses.
   // This takes the "close enough" and fixes is to actually wrap the sankey.
   const svg = document.getElementById('sankey-svg');
+  if (svg === null) {
+    // Not drawn yet (renderSankey fits it once drawn), or a single-round election with no sankey
+    return;
+  }
   const bbox = svg.getBBox()
   const p = 10; // padding
   svg.setAttribute("viewBox", (bbox.x-p) + " " + (bbox.y-p) + " " + (bbox.width+p) + " " + (bbox.height+p));

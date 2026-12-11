@@ -20,6 +20,13 @@ function renderSankey() {
   {
     loadFunctions();
     makeSankey(graph, numRounds, numCandidates, numWinners, longestLabelApxWidth, totalVotesPerRound, config.colorTheme);
+
+    // If the page was loaded directly on #sankey, the tab was shown before this deferred render,
+    // so the fit that normally happens on tab switch found nothing to fit. Do it now.
+    const sankeyTab = document.getElementById('id-sankey');
+    if (sankeyTab !== null && sankeyTab.offsetParent !== null) {
+      fitSankeyViewboxToContents();
+    }
   }
   else
   {
