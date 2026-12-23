@@ -15,14 +15,14 @@
     "@eslint/js": "^10.0.1",
     "@types/jquery": "^4.0.1",
     "@types/micromodal": "^0.7.0",
-    "@types/tabulator-tables": "^6.3.6",
+    "@types/tabulator-tables": "^6.3.7",
     "bootstrap": "^5.3.9",
     "eslint": "10.17.0",
     "globals": "^17.15.0",
     "jquery": "^4.1.0",
-    "ts-loader": "^9.6.2",
+    "ts-loader": "^10.0.0",
     "typescript": "^5.9.3",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.1",
     "webpack-bundle-tracker": "^3.2.4",
     "webpack-cli": "^7.3.3"
   }
