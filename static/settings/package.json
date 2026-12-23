@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@types/zepto": "^1.0.36",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   },
   "author": "",
